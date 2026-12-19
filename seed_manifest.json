@@ -1,0 +1,60 @@
+{
+  "master_seed": 20260919,
+  "derivation_rule": "seed = first_8_bytes_big_endian(SHA256(master_seed | purpose | rho | replicate | optional_identifier))",
+  "purpose_tags": {
+    "training_model_initialization": "train-model-init",
+    "training_dataloader": "train-dataloader",
+    "training_augmentation": "train-augmentation",
+    "training_workers": "train-workers",
+    "hair_assignment": "rho-assignment-v1",
+    "reversed_evaluation_assignment": "eval-v1",
+    "xai_subset": "xai-subset-v1",
+    "xai_secondary_null_masks": "xai-null-mask-v1",
+    "permutation_primary_delta_z": "perm-primary-delta-z-v1",
+    "permutation_reversed_BA": "perm-reversed-ba-v1",
+    "permutation_secondary": "perm-secondary-v1",
+    "bootstrap": "bootstrap-v1"
+  },
+  "training": {
+    "rho_levels": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "replicates_per_rho": 5,
+    "total_models": 30,
+    "each_model_has_independent_seed": true,
+    "assignment_seed_already_locked": true
+  },
+  "evaluation": {
+    "reversed_assignment": {
+      "single_fixed_assignment_per_condition": true,
+      "shared_across_all_models": true,
+      "seed_key": "SHA256(eval-v1 | master_seed | condition | lesion_id)"
+    }
+  },
+  "xai": {
+    "subset_seed_is_fixed": true,
+    "same_subset_for_all_models": true,
+    "same_subset_across_rho": true,
+    "null_mask_seed_is_fixed": true
+  },
+  "statistics": {
+    "primary_permutation_count": 100000,
+    "primary_permutation_seed_fixed": true,
+    "reversed_BA_permutation_seed_fixed": true,
+    "secondary_permutation_seed_fixed": true,
+    "bootstrap_seed_fixed": true
+  },
+  "reproducibility": {
+    "torch_deterministic_algorithms": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cublas_workspace_config": ":4096:8",
+    "bitwise_cross_hardware_guarantee": false,
+    "environment_versions_must_be_logged": true
+  }
+}

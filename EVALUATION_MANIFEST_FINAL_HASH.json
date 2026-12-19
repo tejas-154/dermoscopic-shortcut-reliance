@@ -1,0 +1,16 @@
+{
+  "acceptance_tolerance": 0.001,
+  "audit_pass": true,
+  "endpoints_computed": false,
+  "lesion_table_sha256": "8b23ecf1ffdee07c969f8f684b94c9389e1d58ec8c3ecaa22bc7de99191d75f2",
+  "manifest_sha256": {
+    "matched": "d59c15ebc6b9796fb2f3625b7c23493e6d833dadc83eb99bdcda54e192056746",
+    "neutral": "72a5d5f579ecbacead92f7bcc685e94126daf22fcda40f183afb983855482486",
+    "reversed": "e6cac4d45a357923689edeb4205f91665c629c5e8e654ab1fc1357a84e710f96"
+  },
+  "sha256": "b751b11a819e591d3d3f59454123099370614737770eb4f1e2f0ded75502c10c",
+  "solver_sha256": "37451d50afa7dcd8052a00d53cccb853d3ce658adbdd65bc1ce66c14b67fc5d3",
+  "status": "LOCKED",
+  "step": "2S",
+  "training_started": false
+}

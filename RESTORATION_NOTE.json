@@ -1,0 +1,71 @@
+{
+  "artifact": "RESTORATION_NOTE",
+  "written_utc": "2026-09-20T02:33:50.506068+00:00",
+  "event": "Colab runtime disconnected on 2026-09-19 after the last Drive checkpoint (11:28:30 UTC). Steps after that were regenerated from the recorded notebook cells before any model training, evaluation manifest, or endpoint existed.",
+  "consequence": "Locks that embed a UTC timestamp were regenerated and have NEW hashes that supersede the old ones. Content-only artifacts (generator, seed manifest, parent protocol, solver) are expected to reproduce exactly.",
+  "no_scientific_decision_changed": true,
+  "training_started": false,
+  "hashes": {
+    "generator (1J-R13)": {
+      "old": "32be8092c85458bed31a547f2ba6c57c3e1c2cf257d7cb0f76bd28eebc7b26c2",
+      "new": "32be8092c85458bed31a547f2ba6c57c3e1c2cf257d7cb0f76bd28eebc7b26c2",
+      "status": "MATCH",
+      "must_match": true
+    },
+    "parent step1I protocol": {
+      "old": "0da697dffe79c3e360c52064e13ac47349adbca9cd8c68b690c162bdee87c515",
+      "new": "0da697dffe79c3e360c52064e13ac47349adbca9cd8c68b690c162bdee87c515",
+      "status": "MATCH",
+      "must_match": true
+    },
+    "seed manifest (1P)": {
+      "old": "408cfc6c7499ec5df75ddb67051e1264a9f73d609061d75b65fe298363057dc1",
+      "new": "408cfc6c7499ec5df75ddb67051e1264a9f73d609061d75b65fe298363057dc1",
+      "status": "MATCH",
+      "must_match": true
+    },
+    "solver V2 (2Q-R4)": {
+      "old": "37451d50afa7dcd8052a00d53cccb853d3ce658adbdd65bc1ce66c14b67fc5d3",
+      "new": "37451d50afa7dcd8052a00d53cccb853d3ce658adbdd65bc1ce66c14b67fc5d3",
+      "status": "MATCH",
+      "must_match": true
+    },
+    "amendment 1K": {
+      "old": "828afcf05b855e3401f6fdca9addfcffe82d1a3de02fa9431f5b81863350d5ef",
+      "new": "567cd7d7b3676240ae2e30ad56dfa6ad3c5a489ff2437b075acdfe2beda03dd8",
+      "status": "different (expected: timestamped/regenerated)",
+      "must_match": false
+    },
+    "environment (1S)": {
+      "old": "b0d0fd461bbb508cf73d85dfe2dd509bc79dd9d6ddd2eabd8cdbd025a985d0b4",
+      "new": "f18110b4a30ecc98abfe455a8d9cf36b4d6389ea807a9bf7864c6475bad17b07",
+      "status": "different (expected: timestamped/regenerated)",
+      "must_match": false
+    },
+    "final protocol (1U)": {
+      "old": "4f24243f42122d2fca582d9b6be5a1da4e5273e08bc1bfef95384f113dc75eb6",
+      "new": "b63d371be37db7369f0a454dfbfc229b507d793a8cebb106d9003dbab0cf8155",
+      "status": "different (expected: timestamped/regenerated)",
+      "must_match": false
+    },
+    "A1 final (2O)": {
+      "old": "6423dc6cbe2ae49be90904330850ccc80426260c265645dc72c4c43c5203f060",
+      "new": "a10afe71d726481281718fc77527882136448bb87092b91b624102f7438f3afd",
+      "status": "different (expected: timestamped/regenerated)",
+      "must_match": false
+    },
+    "guiding-AI decision (2P-R4)": {
+      "old": "ab7a03b7724894263f42495399b0640dc38cab5eea7e836063c62ebaff92e92f",
+      "new": "a3bd150c834dab4afb6a0d8f50015c4212a9008870e6c12af9fc7e988182944c",
+      "status": "different (expected: timestamped/regenerated)",
+      "must_match": false
+    },
+    "A1.1 final (2P-R7)": {
+      "old": "3f161948e7549ff33a1b759e10757bcaa0747df979c7e7d6ec92246b05445c48",
+      "new": "ab41393736b8d1ddb143c09738e70ac4317a5e34d4eaa75be9b290310432ed1d",
+      "status": "different (expected: timestamped/regenerated)",
+      "must_match": false
+    }
+  },
+  "content_only_hashes_that_failed_to_reproduce": []
+}

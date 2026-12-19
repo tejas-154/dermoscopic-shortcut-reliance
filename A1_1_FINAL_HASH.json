@@ -1,0 +1,11 @@
+{
+  "addendum_id": "A1.1",
+  "artifact": "FINAL_LOCKED_A1_1_SOLVER_ADDENDUM",
+  "evaluation_manifests_generated": false,
+  "guiding_ai_decision_sha256": "a3bd150c834dab4afb6a0d8f50015c4212a9008870e6c12af9fc7e988182944c",
+  "locked_utc": "2026-09-20T02:32:34.637653+00:00",
+  "parent_a1_sha256": "a10afe71d726481281718fc77527882136448bb87092b91b624102f7438f3afd",
+  "sha256": "ab41393736b8d1ddb143c09738e70ac4317a5e34d4eaa75be9b290310432ed1d",
+  "status": "LOCKED_BEFORE_SOLVER_IMPLEMENTATION_AND_MANIFEST_GENERATION",
+  "training_started": false
+}

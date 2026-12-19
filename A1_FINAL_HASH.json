@@ -1,0 +1,17 @@
+{
+  "amendment_id": "A1",
+  "amendment_status": "LOCKED_BEFORE_EVALUATION_MANIFESTS_AND_TRAINING",
+  "artifact": "FINAL_LOCKED_AMENDMENT_A1",
+  "evaluation_acceptance_tolerance": 0.001,
+  "evaluation_hair_count": 2356,
+  "ig_absolute_tolerance_tau_abs": 0.05,
+  "locked_utc": "2026-09-20T02:31:37.191684+00:00",
+  "parent_protocol_sha256": "b63d371be37db7369f0a454dfbfc229b507d793a8cebb106d9003dbab0cf8155",
+  "sha256": "a10afe71d726481281718fc77527882136448bb87092b91b624102f7438f3afd",
+  "source_resolved_draft": "/content/isic_final_project/step2M_xai_epsilon_lock/AMENDMENT_A1_WITH_FIXED_EPSILON.json",
+  "training_started": false,
+  "xai_benign": 250,
+  "xai_enrichment_epsilon": 1e-08,
+  "xai_malignant": 250,
+  "xai_total": 500
+}

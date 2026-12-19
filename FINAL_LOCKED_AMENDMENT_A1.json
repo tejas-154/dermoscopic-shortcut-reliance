@@ -1,0 +1,199 @@
+{
+  "amendment_id": "A1",
+  "amendment_status": "LOCKED_BEFORE_EVALUATION_MANIFESTS_AND_TRAINING",
+  "analysis_code_freeze": {
+    "code_hash_required": true,
+    "endpoint_computation_before_all_30_complete": false,
+    "required_before_training": true
+  },
+  "analysis_order": {
+    "R_before_flip_fraction": true,
+    "R_before_hair_endpoints": true,
+    "R_before_reversed_association_endpoint": true,
+    "all_30_models_complete_before_endpoint_analysis": true,
+    "no_endpoint_computation_during_dry_run": true
+  },
+  "case_F_reference": {
+    "C_definition": "Mean flip fraction of the five rho=1 models minus mean flip fraction of the five rho=0 models.",
+    "R_computed_before_hair_endpoint": true,
+    "R_hashed_before_hair_endpoint": true,
+    "R_inputs": "Clean-image predictions of rho=0 models only.",
+    "case_F_rule": {
+      "absence_of_effect_claim": false,
+      "always_report": [
+        "C",
+        "95% interval",
+        "R"
+      ],
+      "if_interval_entirely_within": "(-R, +R)",
+      "if_interval_excludes_zero": "Report the discordance even if H1 is not rejected.",
+      "interpretation": "No association-induced change in hair-driven predictions larger than seed-to-seed retraining variability was detected.",
+      "otherwise": "Inconclusive"
+    },
+    "interval": "Two-sided 95% Welch t-interval for C using Welch-Satterthwaite degrees of freedom.",
+    "prediction_threshold": 0.5,
+    "reference_quantity": "Hair-induced prediction-flip fraction.",
+    "reference_value_R": "Median over the ten unordered pairs of rho=0 replicates of the fraction of clean evaluation images on which the two models' predicted classes disagree.",
+    "scope": "Applies only when H1 is not rejected after Holm correction."
+  },
+  "checkpoint_storage": {
+    "epoch_checkpoints": "All 15 fp32 epoch checkpoints retained if storage capacity permits.",
+    "primary": "Final epoch-15 checkpoint",
+    "sensitivity": "Best-evaluation-BA checkpoint",
+    "storage_requirement": "Confirm available storage before first model. If full 15-checkpoint retention is infeasible, retain the final epoch-15 checkpoint and the best-evaluation-BA sensitivity checkpoint, with the storage limitation recorded before training."
+  },
+  "created_utc": "2026-09-20T02:30:46.107007+00:00",
+  "dry_run": {
+    "cublas_workspace_check": "CUBLAS_WORKSPACE_CONFIG must be set before CUDA initialization.",
+    "cuda_determinism_test": "One full ResNet training step and one IG step under exact deterministic flags.",
+    "development_seed": true,
+    "endpoint_values_computed": false,
+    "endpoint_values_inspected": false,
+    "one_epoch_duplicate_run": "Run the same development model twice for one epoch and verify identical loss trajectories on the T4.",
+    "outside_primary_30": true
+  },
+  "evaluation_assignment": {
+    "acceptance_tolerance": 0.001,
+    "conditional_probabilities_remain_design_targets": true,
+    "conditions": [
+      "reversed",
+      "matched",
+      "neutral"
+    ],
+    "evaluation_population_size": 4713,
+    "finite_population_rounding": "Any residual discrepancy from the conditional targets is treated as a deterministic finite-population rounding consequence and is recorded in the assignment manifest.",
+    "locked_hair_count": 2356,
+    "odd_population_rule": "For odd N, n_hair = floor(0.5 * N).",
+    "overall_hair_prevalence_target": 0.5,
+    "realized_overall_prevalence": 0.4998939104604286,
+    "same_hair_count_across_conditions": true,
+    "tolerance_definition": "Absolute difference between realized and target overall prevalence and between realized and target class-conditional probability must be <= 0.001."
+  },
+  "evaluation_solver": {
+    "deterministic": true,
+    "manifest_hash_required": true,
+    "randomness": "none",
+    "solver_code_hash_required": true,
+    "tie_breaking": "Hash-ranked lesion ordering using the fixed evaluation seed and deterministic repair/DP tie-breaking."
+  },
+  "evaluation_subtype_assignment": {
+    "assignment_unit": "lesion",
+    "audit": "Audit subtype \u00d7 hair association within each diagnosis class.",
+    "priority_order": [
+      "exact total hair count = 2356",
+      "class-conditional counts as close to target as feasible",
+      "subtype balance within diagnosis class as close to feasible",
+      "deterministic hash-based tie-breaking"
+    ],
+    "within_class_subtype_balance": true
+  },
+  "ig_completeness": {
+    "absolute_tolerance_tau_abs": 0.05,
+    "absolute_tolerance_units": "logits",
+    "delta_definition": "z(x) - z(x_prime)",
+    "error_definition": "|sum_IG - Delta|",
+    "failure_rate_reporting": "Report by rho.",
+    "pass_rule": "IG passes if |sum IG - Delta| <= max(0.05 * |Delta|, 0.05).",
+    "per_image_logging": "Record number of IG steps used and pass/fail status for every image.",
+    "persistent_failure": "Retain observation, flag it, report failure rate, and do not exclude it.",
+    "relative_tolerance": 0.05,
+    "retry_steps": 100,
+    "same_tolerance_all_images": true,
+    "same_tolerance_all_models": true,
+    "same_tolerance_all_replicates": true,
+    "same_tolerance_all_rho": true,
+    "steps_primary": 50
+  },
+  "ig_implementation_check": {
+    "development_images": "Approximately 20 training-population images",
+    "development_seed": true,
+    "evaluation_endpoints_prohibited": true,
+    "high_step_verification_rule": "At 1000 steps verify error <= max(0.01 * |Delta|, 0.01).",
+    "outside_primary_30_models": true,
+    "purpose": "Implementation verification only; not tolerance calibration and not an experimental endpoint.",
+    "steps_checked": [
+      50,
+      100,
+      1000
+    ]
+  },
+  "interruption_rule": {
+    "interrupted_run": "Restart the affected run from epoch 0.",
+    "protocol": "Use identical locked protocol.",
+    "resume_mid_epoch": false,
+    "resume_optimizer_state": false,
+    "seed": "Use identical preassigned seed."
+  },
+  "launch_assertions": {
+    "must_verify": [
+      "parent protocol hash",
+      "Amendment A1 hash",
+      "seed manifest hash",
+      "environment hash",
+      "evaluation assignment manifest hash",
+      "run-order manifest hash",
+      "analysis-code hash"
+    ],
+    "required": true
+  },
+  "lock_assertions": {
+    "analysis_code_freeze_required": true,
+    "case_F_fixed": true,
+    "checkpoint_storage_plan_fixed": true,
+    "completeness_audit_passed": true,
+    "deterministic_solver_fixed": true,
+    "dry_run_requirements_fixed": true,
+    "evaluation_hair_count_fixed": true,
+    "ig_tolerance_fixed": true,
+    "interruption_rule_fixed": true,
+    "parent_protocol_locked": true,
+    "post_training_changes_prohibited": true,
+    "run_order_fixed": true,
+    "subtype_assignment_fixed": true,
+    "xai_composition_fixed": true,
+    "xai_epsilon_fixed": true
+  },
+  "locked_utc": "2026-09-20T02:31:37.191684+00:00",
+  "parent_protocol_sha256": "b63d371be37db7369f0a454dfbfc229b507d793a8cebb106d9003dbab0cf8155",
+  "post_training_change_policy": {
+    "checkpoint_rule_changes_after_first_model": false,
+    "design_changes_after_first_model": false,
+    "endpoint_changes_after_first_model": false,
+    "evaluation_condition_changes_after_first_model": false,
+    "exclusion_policy_changes_after_first_model": false
+  },
+  "purpose": "Formal pre-training amendment resolving the fixed evaluation prevalence convention and closing pre-specified methodological and implementation gaps identified during independent pre-training review.",
+  "run_order": {
+    "generated_before_training": true,
+    "manifest": true,
+    "manifest_hash": true,
+    "number_of_models": 30,
+    "randomized": true,
+    "seed_derivation": "Purpose-specific SHA256 seed derived from master seed and run-order purpose tag."
+  },
+  "training_started": false,
+  "xai_subset": {
+    "benign_images": 250,
+    "eligibility": "Evaluation lesions having at least one evaluation image with valid generator output and mask area > 0.",
+    "fixed_before_training": true,
+    "image_selection": "For each eligible lesion, select one image using the smallest SHA256(\"xai-subset-v1|master_seed|image_id\") key.",
+    "lesion_ranking": "Within each class, rank eligible lesions by SHA256(\"xai-subset-v1|master_seed|lesion_id\") and select the first 250.",
+    "malignant_images": 250,
+    "model_level_endpoint": "Mean of all 500 per-image enrichments, equivalent to the mean of the two class-specific means.",
+    "one_image_per_lesion": true,
+    "per_class_means": "Secondary.",
+    "replacement": false,
+    "same_subset_all_models": true,
+    "same_subset_all_rho": true,
+    "sampling_unit": "lesion",
+    "total_images": 500
+  },
+  "xai_undefined_enrichment": {
+    "action": "Retain the observation, flag it, and do not exclude.",
+    "epsilon": 1e-08,
+    "epsilon_fixed_before_training": true,
+    "epsilon_unit": "float32 total absolute attribution",
+    "guard": "If total absolute IG is below a fixed epsilon, enrichment is undefined.",
+    "rule": "If total absolute IG across all pixels and RGB channels is <= epsilon, enrichment is undefined; retain and flag the observation and do not exclude it."
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "matched": {
+    "H_B": 504,
+    "H_M": 1852,
+    "J1": "1/5722",
+    "J2_chi2": 0.005661510508946266,
+    "P_H_given_B": 0.17616218105557496,
+    "P_H_given_M": 1.0,
+    "abs_dev_B": 0.00017476406850751484,
+    "abs_dev_M": 0.0,
+    "hair_images": 2356,
+    "overall_prevalence": 0.4998939104604286,
+    "sha256": "d59c15ebc6b9796fb2f3625b7c23493e6d833dadc83eb99bdcda54e192056746",
+    "subtype_hair_rates": {
+      "0|BKL": {
+        "hair": 83,
+        "n": 471,
+        "rate": 0.1762
+      },
+      "0|DF": {
+        "hair": 9,
+        "n": 52,
+        "rate": 0.1731
+      },
+      "0|NV": {
+        "hair": 402,
+        "n": 2282,
+        "rate": 0.1762
+      },
+      "0|VASC": {
+        "hair": 10,
+        "n": 56,
+        "rate": 0.1786
+      },
+      "1|AK": {
+        "hair": 146,
+        "n": 146,
+        "rate": 1.0
+      },
+      "1|BCC": {
+        "hair": 659,
+        "n": 659,
+        "rate": 1.0
+      },
+      "1|MEL": {
+        "hair": 915,
+        "n": 915,
+        "rate": 1.0
+      },
+      "1|SCC": {
+        "hair": 132,
+        "n": 132,
+        "rate": 1.0
+      }
+    },
+    "target_P_H_given_B": 0.1763369451240825,
+    "target_P_H_given_M": 1.0
+  },
+  "neutral": {
+    "H_B": 1430,
+    "H_M": 926,
+    "J1": "1/5722",
+    "J2_chi2": 0.00438396118791427,
+    "P_H_given_B": 0.4998252359314925,
+    "P_H_given_M": 0.5,
+    "abs_dev_B": 0.00017476406850751484,
+    "abs_dev_M": 0.0,
+    "hair_images": 2356,
+    "overall_prevalence": 0.4998939104604286,
+    "sha256": "72a5d5f579ecbacead92f7bcc685e94126daf22fcda40f183afb983855482486",
+    "subtype_hair_rates": {
+      "0|BKL": {
+        "hair": 235,
+        "n": 471,
+        "rate": 0.4989
+      },
+      "0|DF": {
+        "hair": 26,
+        "n": 52,
+        "rate": 0.5
+      },
+      "0|NV": {
+        "hair": 1141,
+        "n": 2282,
+        "rate": 0.5
+      },
+      "0|VASC": {
+        "hair": 28,
+        "n": 56,
+        "rate": 0.5
+      },
+      "1|AK": {
+        "hair": 73,
+        "n": 146,
+        "rate": 0.5
+      },
+      "1|BCC": {
+        "hair": 329,
+        "n": 659,
+        "rate": 0.4992
+      },
+      "1|MEL": {
+        "hair": 458,
+        "n": 915,
+        "rate": 0.5005
+      },
+      "1|SCC": {
+        "hair": 66,
+        "n": 132,
+        "rate": 0.5
+      }
+    },
+    "target_P_H_given_B": 0.5,
+    "target_P_H_given_M": 0.5
+  },
+  "reversed": {
+    "H_B": 2356,
+    "H_M": 0,
+    "J1": "1/5722",
+    "J2_chi2": 0.006250171308192862,
+    "P_H_given_B": 0.82348829080741,
+    "P_H_given_M": 0.0,
+    "abs_dev_B": 0.00017476406850751484,
+    "abs_dev_M": 0.0,
+    "hair_images": 2356,
+    "overall_prevalence": 0.4998939104604286,
+    "sha256": "e6cac4d45a357923689edeb4205f91665c629c5e8e654ab1fc1357a84e710f96",
+    "subtype_hair_rates": {
+      "0|BKL": {
+        "hair": 388,
+        "n": 471,
+        "rate": 0.8238
+      },
+      "0|DF": {
+        "hair": 43,
+        "n": 52,
+        "rate": 0.8269
+      },
+      "0|NV": {
+        "hair": 1879,
+        "n": 2282,
+        "rate": 0.8234
+      },
+      "0|VASC": {
+        "hair": 46,
+        "n": 56,
+        "rate": 0.8214
+      },
+      "1|AK": {
+        "hair": 0,
+        "n": 146,
+        "rate": 0.0
+      },
+      "1|BCC": {
+        "hair": 0,
+        "n": 659,
+        "rate": 0.0
+      },
+      "1|MEL": {
+        "hair": 0,
+        "n": 915,
+        "rate": 0.0
+      },
+      "1|SCC": {
+        "hair": 0,
+        "n": 132,
+        "rate": 0.0
+      }
+    },
+    "target_P_H_given_B": 0.8236630548759175,
+    "target_P_H_given_M": 0.0
+  }
+}

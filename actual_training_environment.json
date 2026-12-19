@@ -1,0 +1,27 @@
+{
+  "python_version": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "torch_version": "2.11.0+cu128",
+  "torchvision_version": "0.26.0+cu128",
+  "cuda_available": true,
+  "cuda_version": "12.8",
+  "cudnn_version": 91900,
+  "cudnn_enabled": true,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "device_capability": [
+    7,
+    5
+  ],
+  "precision": "float32",
+  "mixed_precision": false,
+  "deterministic_algorithms": true,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "cublas_workspace_config": ":4096:8",
+  "resnet18_weights_enum": "ResNet18_Weights.IMAGENET1K_V1",
+  "resnet18_weights_name": "IMAGENET1K_V1",
+  "resnet18_weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "resnet18_parameter_count": 11689512,
+  "resnet18_classifier_out_features": 1000
+}

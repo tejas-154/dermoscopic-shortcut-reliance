@@ -1,0 +1,24 @@
+{
+  "artifact": "A1_2_ENVIRONMENT_ADDENDUM",
+  "cpu_recovery_record_archived_at": "/content/isic_final_project/step1S_environment_lock/_cpu_recovery_record",
+  "cpu_recovery_record_sha256": "f18110b4a30ecc98abfe455a8d9cf36b4d6389ea807a9bf7864c6475bad17b07",
+  "event": "STEP 1S was replayed after the runtime disconnect on a CPU-only runtime, producing a record with torch 2.11.0+cpu and no GPU.",
+  "gpu_environment_identical_to_original_lock": true,
+  "gpu_environment_sha256": "b0d0fd461bbb508cf73d85dfe2dd509bc79dd9d6ddd2eabd8cdbd025a985d0b4",
+  "matches_original_locked_fields": true,
+  "original_locked_environment_sha256": "b0d0fd461bbb508cf73d85dfe2dd509bc79dd9d6ddd2eabd8cdbd025a985d0b4",
+  "original_locked_fields": {
+    "cuda_version": "12.8",
+    "cudnn_version": 91900,
+    "gpu": "Tesla T4",
+    "python": "3.13.15",
+    "resnet18_weights_name": "IMAGENET1K_V1",
+    "torch_version": "2.11.0+cu128",
+    "torchvision_version": "0.26.0+cu128"
+  },
+  "parent_scope": "corrects the environment record embedded in the regenerated final protocol; changes no scientific decision",
+  "supersedes": "the environment fields (torch/cuda/gpu) and environment_sha256 inside FINAL_LOCKED_EXPERIMENT_PROTOCOL.json",
+  "training_environment": "the GPU record in actual_training_environment.json (Tesla T4, torch 2.11.0+cu128)",
+  "training_started": false,
+  "written_utc": "2026-09-20T13:38:27.242867+00:00"
+}

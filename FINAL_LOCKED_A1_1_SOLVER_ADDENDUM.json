@@ -1,0 +1,129 @@
+{
+  "acceptance": {
+    "class_conditional_tolerance": 0.001,
+    "overall_prevalence_tolerance": 0.001,
+    "rule": "After optimization, realized overall and class-conditional values must satisfy the locked A1 tolerances. If the optimum violates an acceptance threshold, generation stops and is reported; the objective is not modified."
+  },
+  "addendum_id": "A1.1",
+  "created_utc": "2026-09-20T02:32:20.779687+00:00",
+  "determinism": {
+    "condition_keys_independent": true,
+    "exact_arithmetic": true,
+    "input_row_order_invariant": true,
+    "manifest_hash_required": true,
+    "randomness": "none",
+    "solver_code_hash_required": true
+  },
+  "evaluation_population": {
+    "N": 4713,
+    "N_benign": 2861,
+    "N_malignant": 1852,
+    "assignment_unit": "lesion",
+    "hair_count_rule": "floor(0.5 * N)",
+    "lesion_weight": "number of evaluation images belonging to the lesion",
+    "target_hair_count": 2356
+  },
+  "exact_dp": {
+    "floating_point_objective_comparisons": false,
+    "heuristic_repair": false,
+    "objective_comparison": "exact Fraction arithmetic",
+    "stage_A": "Enumerate feasible class hair-count pairs using reachable lesion-image-count subset sums and retain all J1-optimal pairs.",
+    "stage_B": "For each retained class-count pair, solve subtype allocation by exact DP over subtypes in fixed ascending subtype-code order. State is cumulative hair count.",
+    "stage_C": "Within each class \u00d7 subtype group, select actual lesions using deterministic hash ordering and suffix reachability."
+  },
+  "guiding_ai_decision_sha256": "a3bd150c834dab4afb6a0d8f50015c4212a9008870e6c12af9fc7e988182944c",
+  "lesion_hash_selection": {
+    "hash_algorithm": "SHA256",
+    "key_definition": "uint64(SHA256('eval-v1|' + seed + '|' + condition + '|' + lesion_id)[:8])",
+    "ordering": "ascending (hash_key, lesion_id)",
+    "python_builtin_hash": false,
+    "secondary_key": "lesion_id",
+    "selection_rule": "Select the lexicographically maximal feasible inclusion vector in this ordered lesion sequence."
+  },
+  "lock_assertions": {
+    "acceptance_tolerances_fixed": true,
+    "content_audit_passed": true,
+    "deterministic_tie_breaking_fixed": true,
+    "evaluation_manifests_not_generated": true,
+    "exact_dp_required": true,
+    "exact_fraction_arithmetic_required": true,
+    "guiding_ai_decision_recorded": true,
+    "heuristic_repair_prohibited": true,
+    "j1_fixed": true,
+    "j2_fixed": true,
+    "parent_a1_locked": true,
+    "post_lock_solver_objective_changes_prohibited": true,
+    "python_builtin_hash_prohibited": true,
+    "solver_unit_tests_required": true,
+    "strict_lexicographic_objective_fixed": true,
+    "training_not_started": true
+  },
+  "locked_utc": "2026-09-20T02:32:34.637653+00:00",
+  "optimization": {
+    "priority_1": {
+      "hard_constraint": true,
+      "name": "exact_total_hair_count",
+      "rule": "H_M + H_B = 2356"
+    },
+    "priority_2": {
+      "arithmetic": "exact Fraction",
+      "name": "class_conditional_deviation",
+      "objective": "J1 = |H_M/N_M - p_M| + |H_B/N_B - p_B|",
+      "units": "probability"
+    },
+    "priority_3": {
+      "arithmetic": "exact Fraction",
+      "degenerate_rule": "If H_c is 0 or N_c, J2_c = 0.",
+      "formula": "J2_c = sum_s (N_c*H_cs - N_cs*H_c)^2 / (N_cs*H_c*(N_c-H_c))",
+      "name": "subtype_balance",
+      "objective": "J2 = J2_M + J2_B, where each J2_c is the Pearson chi-square statistic for subtype \u00d7 hair within class c."
+    },
+    "priority_4": {
+      "name": "deterministic_tie_breaking"
+    },
+    "type": "strict_lexicographic"
+  },
+  "parent_a1_sha256": "a10afe71d726481281718fc77527882136448bb87092b91b624102f7438f3afd",
+  "provenance": {
+    "evaluation_manifests_generated": false,
+    "guiding_ai_decision_recorded": true,
+    "guiding_ai_decision_sha256": "a3bd150c834dab4afb6a0d8f50015c4212a9008870e6c12af9fc7e988182944c",
+    "parent_a1_locked": true,
+    "parent_a1_sha256": "a10afe71d726481281718fc77527882136448bb87092b91b624102f7438f3afd",
+    "training_started": false
+  },
+  "required_solver_tests": [
+    "Brute-force optimum comparison on small synthetic populations.",
+    "Identical output across repeated solver runs.",
+    "Identical output under input-row permutation.",
+    "Correct handling when exact targets are unreachable.",
+    "Correct handling of degenerate classes.",
+    "Verify Python built-in hash() is never used.",
+    "Verify objective comparisons never use floating point."
+  ],
+  "scope": "This addendum formally specifies the deterministic evaluation assignment solver left mathematically unspecified by A1. It does not change the scientific design, evaluation conditions, target hair count, or acceptance tolerance of A1.",
+  "status": "LOCKED_BEFORE_SOLVER_IMPLEMENTATION_AND_MANIFEST_GENERATION",
+  "target_conditions": {
+    "arithmetic": "exact rational values using fractions.Fraction",
+    "matched": {
+      "p_B": "(N/2 - N_M)/N_B",
+      "p_M": "1"
+    },
+    "neutral": {
+      "p_B": "1/2",
+      "p_M": "1/2"
+    },
+    "reversed": {
+      "p_B": "(N/2)/N_B",
+      "p_M": "0"
+    }
+  },
+  "tie_breaking": [
+    "minimum J1",
+    "minimum total J2",
+    "smaller H_M",
+    "lexicographically smallest subtype-count vector in ascending subtype-code order",
+    "canonical lesion-level hash-ordered feasible solution"
+  ],
+  "title": "Deterministic Evaluation Assignment Solver Specification"
+}

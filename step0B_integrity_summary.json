@@ -1,0 +1,22 @@
+{
+  "training_image_count": 25331,
+  "groundtruth_rows": 25331,
+  "metadata_rows": 25331,
+  "image_id_sets_identical": true,
+  "gt_duplicate_image_ids": 0,
+  "meta_duplicate_image_ids": 0,
+  "missing_lesion_id": 2084,
+  "known_lesion_id": 23247,
+  "unique_known_lesions": 11847,
+  "mixed_label_lesions": 0,
+  "class_counts": {
+    "NV": 12875,
+    "MEL": 4522,
+    "BCC": 3323,
+    "BKL": 2624,
+    "AK": 867,
+    "SCC": 628,
+    "VASC": 253,
+    "DF": 239
+  }
+}

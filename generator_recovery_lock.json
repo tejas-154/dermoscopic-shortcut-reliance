@@ -1,0 +1,26 @@
+{
+  "status": "RECOVERED_ORIGINAL_GENERATOR_LOCKED",
+  "source_notebook": "/content/drive/MyDrive/Colab Notebooks/Untitled0.ipynb",
+  "source_cell_index": 20,
+  "generator_sha256": "32be8092c85458bed31a547f2ba6c57c3e1c2cf257d7cb0f76bd28eebc7b26c2",
+  "generator_functions": [
+    "artifact_seed",
+    "cubic_bezier",
+    "generate_hair_mask",
+    "apply_hair"
+  ],
+  "severity": "medium",
+  "image_size": [
+    224,
+    224
+  ],
+  "geometry": "cubic_bezier_border_to_border",
+  "width_range_medium": [
+    1.5,
+    3.0
+  ],
+  "geometry_seed": "SHA256(global_seed|image_id|severity), first 64 bits, PCG64",
+  "appearance_seed": "SHA256(global_seed|image_id|severity|appearance), first 64 bits, PCG64",
+  "outside_mask_change": "forbidden",
+  "generator_replacement": false
+}

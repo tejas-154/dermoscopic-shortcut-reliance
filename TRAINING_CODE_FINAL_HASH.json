@@ -1,0 +1,12 @@
+{
+  "file": "/content/isic_final_project/step2X_training_code_freeze/train_one_model.py",
+  "implementation_notes": [
+    "augmentation = RandomHorizontalFlip(0.5) + RandomRotation(15, nearest, fill 0) applied per sample with an RNG keyed by (augmentation seed, epoch, sample index)",
+    "hair is read from the STEP 2T cache (frozen generator, medium severity); flagged samples use the hair array, others the clean array",
+    "primary checkpoint = final epoch 15; best-clean-evaluation-BA checkpoint saved as sensitivity; per-epoch evaluation logs clean loss and BA only",
+    "2-class ResNet-18 parameter count asserted = 11,177,538 (11,689,512 is the 1000-class model)",
+    "global-average-pool implementation (standard or mean-equivalent) is decided by the STEP 2Y dry run and recorded in GAP_DECISION.json"
+  ],
+  "sha256": "1ed04738923f842bc70a688913163df557049099d11f612f4d5fec51b7735d68",
+  "status": "FROZEN"
+}

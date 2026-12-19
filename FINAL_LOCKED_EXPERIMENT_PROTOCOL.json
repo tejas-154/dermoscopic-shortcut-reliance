@@ -1,0 +1,426 @@
+{
+  "amendment": {
+    "draft_path": "/content/isic_final_project/step1K_protocol_amendment_draft/PROPOSED_PROTOCOL_AMENDMENT.json",
+    "reason": "Pre-training methodological refinement following control design review and final pre-training methodological audit.",
+    "sha256": "567cd7d7b3676240ae2e30ad56dfa6ad3c5a489ff2437b075acdfe2beda03dd8",
+    "step": "Step1K-Step1T"
+  },
+  "critical_locked_decisions": {
+    "association_reference": "rho=0 association-null reference condition",
+    "confirmatory_family": [
+      "delta_z_hair trend versus rho",
+      "reversed-association BA degradation trend versus rho"
+    ],
+    "ctrl_v1": "retired",
+    "ctrl_v2": "retired",
+    "ctrl_v3": "prohibited",
+    "inference_unit": "trained model",
+    "interim_endpoint_analysis": false,
+    "logit_definition": "z = z_M - z_B",
+    "multiplicity": "Holm, FWER alpha=0.05",
+    "original_isic_test_set": "untouched / excluded from primary experiment",
+    "posthoc_model_exclusions": false,
+    "primary_checkpoint": "final epoch-15 checkpoint",
+    "primary_endpoint": "per-model mean delta_z_hair",
+    "primary_model_count": 30,
+    "primary_permutations": 100000,
+    "primary_test": "two-sided Monte Carlo permutation Spearman correlation"
+  },
+  "environment": {
+    "cuda": null,
+    "gpu": null,
+    "mixed_precision": false,
+    "path": "/content/isic_final_project/step1S_environment_lock/actual_training_environment.json",
+    "precision": "float32",
+    "resnet18_weights": "IMAGENET1K_V1",
+    "sha256": "f18110b4a30ecc98abfe455a8d9cf36b4d6389ea807a9bf7864c6475bad17b07",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu"
+  },
+  "final_amendment": {
+    "amendment_id": "STEP1K_PRETRAINING_PROTOCOL_AMENDMENT",
+    "changes": {
+      "analysis_freeze": {
+        "required_before_training": true,
+        "requirement": "Analysis code must be tested on simulated outputs and frozen before endpoint analysis."
+      },
+      "checkpoint_rule": {
+        "new": "final epoch-15 checkpoint",
+        "previous": "best validation balanced accuracy checkpoint",
+        "reason": "Avoid outcome-dependent checkpoint selection and reuse of validation balanced accuracy for endpoint evaluation.",
+        "sensitivity": "All 15 checkpoints and the best-validation-BA checkpoint will be retained for labeled sensitivity analysis only."
+      },
+      "confirmatory_family": {
+        "H1": "delta_z_hair trend versus rho",
+        "H2": "reversed-association balanced-accuracy degradation trend versus rho",
+        "familywise_alpha": 0.05,
+        "multiplicity": "Holm"
+      },
+      "control_strategy": {
+        "decision": "ctrl-v1 and ctrl-v2 are retired. No ctrl-v3 or replacement pixel-wise relocation control will be developed.",
+        "new": "retired",
+        "previous": "ctrl-v1 pixel-relocation control subtraction",
+        "reason": "Exact-delta relocation is constrained by image-content dependent feasibility and therefore cannot simultaneously provide exact perturbation preservation and spatially neutral placement for this artifact."
+      },
+      "exclusion_policy": {
+        "degenerate_models": "retain and report",
+        "primary": "no post-hoc model exclusions",
+        "technical_failure": "A run may be rerun from the identical seed only for technical failure such as crash or non-finite loss."
+      },
+      "inference_unit": {
+        "image_observations": "repeated measurements within model, not independent training replicates",
+        "n_independent_replicates": 30,
+        "per_model_endpoint": "mean paired delta_z_hair across the complete evaluation set",
+        "primary": "trained model"
+      },
+      "interim_analysis": {
+        "allowed": false,
+        "reason": "No endpoints will be inspected before all 30 models finish."
+      },
+      "interpretation_rule": {
+        "all_scales_agree": "Describe the response as robust across raw-logit, normalized-logit, and probability scales.",
+        "none": "Report the null.",
+        "raw_only": "Interpret as a logit-scale trend and explicitly consider possible rho-dependent logit-scale change.",
+        "secondary_only": "Normalized delta_z or delta_p trends without a raw trend remain secondary observations and are not promoted to the primary result."
+      },
+      "normalized_delta_z_definition": "For each model m, compute the model-level mean hair-induced logit change as mean_i[delta_z_hair(m,i)]. Divide this value by the sample standard deviation (ddof=1) of that same model's clean logits z_clean(m,i), computed across the complete evaluation set before using any hair counterfactual logits. Thus the normalization denominator is calculated separately for each model and uses clean logits only.",
+      "normalized_delta_z_formula": "delta_z_norm_m = mean_i[delta_z_hair(m,i)] / SD_ddof1_i[z_clean(m,i)]",
+      "primary_endpoint": {
+        "definition": "For each model and evaluation image, delta_z_hair = z(hair) - z(clean), where z = z_M - z_B.",
+        "new": "mean_evaluation_delta_z_hair",
+        "previous": "mean_validation_delta_z_control_subtracted"
+      },
+      "primary_statistical_test": {
+        "alpha": 0.05,
+        "direction": "reported, not imposed as a one-sided test",
+        "models": 30,
+        "permutation_seed": "fixed pre-declared analysis seed",
+        "permutations": 100000,
+        "statistic": "Spearman rank correlation between rho and per-model mean delta_z_hair",
+        "test": "two-sided Monte Carlo permutation Spearman correlation"
+      },
+      "reference_condition": {
+        "definition": "rho=0 contains 50% synthetic hair, independent of diagnosis. It estimates association-independent sensitivity to the synthetic hair intervention.",
+        "new": "association-null reference condition",
+        "previous": "rho=0 described implicitly as control"
+      },
+      "reproducibility": {
+        "lock": [
+          "model initialization",
+          "dataloader order",
+          "augmentation randomness",
+          "hair assignment",
+          "evaluation assignments",
+          "IG subset selection",
+          "permutation RNG",
+          "bootstrap RNG",
+          "software versions",
+          "torchvision pretrained-weight version",
+          "GPU/CUDA environment",
+          "precision mode",
+          "determinism settings"
+        ]
+      },
+      "reversed_association": {
+        "assignment": "one fixed lesion-level assignment per condition, shared by all models",
+        "matched": {
+          "P_H_given_B": 0.1763,
+          "P_H_given_M": 1.0
+        },
+        "neutral": {
+          "P_H_given_B": 0.5,
+          "P_H_given_M": 0.5
+        },
+        "overall_hair_prevalence": 0.5,
+        "primary_metric": "BA(clean) - BA(reversed)",
+        "primary_trend_test": "same permutation Spearman framework",
+        "reversed": {
+          "P_H_given_B": 0.8237,
+          "P_H_given_M": 0.0
+        },
+        "severity": "medium",
+        "threshold": 0.5
+      },
+      "secondary_endpoints": [
+        "normalized delta_z_hair",
+        "delta_p",
+        "rho=1 minus rho=0 effect size",
+        "raw hair-induced flip rate",
+        "prediction churn",
+        "AUROC",
+        "sensitivity",
+        "specificity",
+        "Integrated Gradients enrichment"
+      ],
+      "seed_lock_policy": "All seeds and deterministic derivation rules are fixed before training. No seed may be changed after the first primary model starts training. Technical reruns must reuse the identical seed.",
+      "seed_manifest": {
+        "derivation_rule": "seed = first_8_bytes_big_endian(SHA256(master_seed | purpose | rho | replicate | optional_identifier))",
+        "evaluation": {
+          "reversed_assignment": {
+            "seed_key": "SHA256(eval-v1 | master_seed | condition | lesion_id)",
+            "shared_across_all_models": true,
+            "single_fixed_assignment_per_condition": true
+          }
+        },
+        "master_seed": 20260919,
+        "purpose_tags": {
+          "bootstrap": "bootstrap-v1",
+          "hair_assignment": "rho-assignment-v1",
+          "permutation_primary_delta_z": "perm-primary-delta-z-v1",
+          "permutation_reversed_BA": "perm-reversed-ba-v1",
+          "permutation_secondary": "perm-secondary-v1",
+          "reversed_evaluation_assignment": "eval-v1",
+          "training_augmentation": "train-augmentation",
+          "training_dataloader": "train-dataloader",
+          "training_model_initialization": "train-model-init",
+          "training_workers": "train-workers",
+          "xai_secondary_null_masks": "xai-null-mask-v1",
+          "xai_subset": "xai-subset-v1"
+        },
+        "reproducibility": {
+          "bitwise_cross_hardware_guarantee": false,
+          "cublas_workspace_config": ":4096:8",
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true,
+          "environment_versions_must_be_logged": true,
+          "torch_deterministic_algorithms": true
+        },
+        "statistics": {
+          "bootstrap_seed_fixed": true,
+          "primary_permutation_count": 100000,
+          "primary_permutation_seed_fixed": true,
+          "reversed_BA_permutation_seed_fixed": true,
+          "secondary_permutation_seed_fixed": true
+        },
+        "training": {
+          "assignment_seed_already_locked": true,
+          "each_model_has_independent_seed": true,
+          "replicates_per_rho": 5,
+          "rho_levels": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "total_models": 30
+        },
+        "xai": {
+          "null_mask_seed_is_fixed": true,
+          "same_subset_across_rho": true,
+          "same_subset_for_all_models": true,
+          "subset_seed_is_fixed": true
+        }
+      },
+      "xai": {
+        "attribution": {
+          "nonnegative": true,
+          "per_pixel": "sum absolute Integrated Gradients across the three RGB channels"
+        },
+        "baseline": {
+          "primary": "Gaussian-blurred version of the same hair-inserted image",
+          "sensitivity": "black image",
+          "sigma_pixels": 10
+        },
+        "input": "hair-inserted evaluation images",
+        "integration": {
+          "completeness_tolerance": 0.05,
+          "failure_rule": "If completeness error exceeds 5% at 50 steps, recompute that image with a pre-declared higher step count of 100. If the 100-step result still exceeds 5%, retain the image, flag it, and report the failure rate rather than excluding it.",
+          "maximum_steps_for_retry": 100,
+          "primary_steps": 50
+        },
+        "mask": {
+          "binary_after_resize": true,
+          "interpolation": "nearest-neighbor",
+          "resize_to": "224x224 model input space",
+          "source": "deterministic synthetic-hair binary mask generated by the locked artifact generator",
+          "threshold": 0.5
+        },
+        "method": "Integrated Gradients",
+        "model_level_endpoint": "mean attribution enrichment across the fixed 500-image subset",
+        "primary_comparison": {
+          "permutations": 100000,
+          "predictor": "rho",
+          "reference": "rho=0 association-null reference condition",
+          "response": "per-model mean attribution enrichment",
+          "test": "two-sided Monte Carlo permutation Spearman correlation"
+        },
+        "primary_metric": {
+          "formula": "E = (sum attribution inside hair mask / sum attribution over all pixels) / (hair mask pixel count / total image pixel count)",
+          "interpretation": "E > 1 means attribution is concentrated inside the hair mask more than expected from its area alone.",
+          "name": "Integrated Gradients attribution enrichment"
+        },
+        "qualitative_only": [
+          "layer4 Grad-CAM"
+        ],
+        "secondary_xai": [
+          "signed net attribution inside hair mask",
+          "shape-matched null masks",
+          "black-baseline Integrated Gradients",
+          "parameter-randomization sanity check"
+        ],
+        "subset": {
+          "class_stratified": true,
+          "lesion_unique": true,
+          "same_images_across_all_rho": true,
+          "same_subset_for_all_models": true,
+          "sampling_seed": "fixed pre-declared XAI subset seed",
+          "selection_unit": "lesion",
+          "size": 500
+        },
+        "target": "z_M - z_B"
+      }
+    },
+    "created_utc": "2026-09-19T18:19:34.163510+00:00",
+    "dataset_scope": {
+      "development_population_locked": true,
+      "evaluation_images": 4713,
+      "original_isic_test_set": {
+        "status": "untouched",
+        "used_in_primary_experiment": false
+      },
+      "total_development_images": 23227,
+      "training_images": 18514
+    },
+    "evaluation_population_definition": {
+      "lesion_disjoint_from_training": true,
+      "malignant_prevalence": 0.3929556545724592,
+      "n_benign": 2861,
+      "n_images": 4713,
+      "n_malignant": 1852,
+      "name": "locked_clean_development_evaluation_population",
+      "primary_use": "All primary clean-vs-hair counterfactual endpoint analyses.",
+      "reversed_association_use": "Same 4713 evaluation images with one fixed lesion-level artifact assignment per reversed/matched/neutral condition.",
+      "source_manifest": "/content/isic_final_project/step0I_locked_clean_population/LOCKED_CLEAN_development_population.csv"
+    },
+    "parent_protocol": {
+      "path": "/content/isic_final_project/step1I_protocol_lock/LOCKED_EXPERIMENT_PROTOCOL.json",
+      "sha256": "0da697dffe79c3e360c52064e13ac47349adbca9cd8c68b690c162bdee87c515",
+      "status_before_amendment": "LOCKED_BEFORE_MODEL_TRAINING"
+    },
+    "primary_endpoint_evaluation_rule": "For every primary model, load the final epoch-15 checkpoint. Evaluate every image in the fixed 4713-image evaluation population in eval mode. Compute paired z(hair)-z(clean) for each image, then take the arithmetic mean across all 4713 images to obtain the per-model primary endpoint.",
+    "reason": "Pre-training methodological amendment following the control-design review and final pre-training methodological review. No primary model has been trained.",
+    "status": "DRAFT_NOT_YET_LOCKED",
+    "training_implementation_lock": {
+      "architecture": {
+        "classifier": "2-output classification head",
+        "model": "ResNet-18",
+        "pretrained": true,
+        "pretraining": "ImageNet",
+        "weights_version": "Must be recorded from the exact torchvision weights object used by the training environment before the first model."
+      },
+      "augmentation": {
+        "random_horizontal_flip": true,
+        "random_rotation_degrees": 15,
+        "same_policy_all_models": true,
+        "seeded": true
+      },
+      "batch_size": 64,
+      "checkpoint_policy": {
+        "best_validation_BA": "saved for sensitivity analysis only; never used as the primary endpoint checkpoint.",
+        "primary": "final_epoch_15",
+        "save_all_epochs": true
+      },
+      "determinism": {
+        "cross_hardware_bitwise_identity": false,
+        "cublas_workspace_config": ":4096:8",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "torch_deterministic_algorithms": true
+      },
+      "epochs": 15,
+      "evaluation_mode": {
+        "batchnorm": "frozen evaluation behavior",
+        "dropout": "not applicable to ResNet-18",
+        "model": "eval"
+      },
+      "failure_policy": {
+        "model_degeneracy": "Do not exclude a completed but poorly performing or degenerate model solely because of its outcome.",
+        "rerun_rule": "Repeat the identical rho/replicate run with the identical seed and protocol.",
+        "technical_failure": [
+          "process crash",
+          "non-finite loss",
+          "hardware/runtime failure"
+        ]
+      },
+      "input": {
+        "channels": 3,
+        "normalization": "ImageNet normalization",
+        "size": [
+          224,
+          224
+        ]
+      },
+      "loss": {
+        "class_weighting": false,
+        "name": "CrossEntropyLoss"
+      },
+      "model_selection": {
+        "primary": "none",
+        "reason": "No checkpoint selection is performed for the primary analysis."
+      },
+      "optimizer": {
+        "learning_rate": 0.0001,
+        "name": "AdamW",
+        "weight_decay": 0.0001
+      },
+      "precision": {
+        "mixed_precision": false,
+        "mode": "full_float32",
+        "reason": "Precision mode is fixed before training and identical across all 30 primary models."
+      },
+      "run_order": {
+        "randomized": true,
+        "rho_balanced_over_time": true,
+        "rule": "The 30 (rho, replicate) jobs are assigned a deterministic random execution order derived from the master seed."
+      },
+      "scheduler": {
+        "T_max": 15,
+        "name": "CosineAnnealingLR",
+        "same_policy_all_models": true
+      }
+    },
+    "unchanged_design": [
+      "locked cleaned development population",
+      "lesion-disjoint train/validation split",
+      "synthetic hair generator",
+      "medium severity",
+      "six rho levels: 0, 0.2, 0.4, 0.6, 0.8, 1.0",
+      "five independent replicates per rho",
+      "30 primary models",
+      "lesion-level assignment",
+      "50% overall training hair prevalence",
+      "ResNet-18 ImageNet-pretrained architecture",
+      "training recipe",
+      "reversed-association evaluation concept",
+      "Integrated Gradients XAI plan"
+    ]
+  },
+  "lock_timestamp_utc": "2026-09-19T18:21:16.095378+00:00",
+  "methodological_version": "POST_CONTROL_RETIREMENT_AND_FINAL_PRETRAINING_REVIEW",
+  "parent_protocol": {
+    "path": "/content/isic_final_project/step1I_protocol_lock/LOCKED_EXPERIMENT_PROTOCOL.json",
+    "sha256": "0da697dffe79c3e360c52064e13ac47349adbca9cd8c68b690c162bdee87c515",
+    "step": "Step1I"
+  },
+  "prelock_audit": {
+    "failed_checks": 0,
+    "passed_checks": 64,
+    "status": "PASS",
+    "step": "Step1T",
+    "total_checks": 64
+  },
+  "protocol_change_policy": {
+    "locked_after_this_step": true,
+    "new_methodological_change_requires": "timestamped amendment, rationale, updated protocol hash, and explicit record of whether any training has already begun.",
+    "silent_changes_prohibited": true
+  },
+  "protocol_status": "LOCKED_BEFORE_MODEL_TRAINING",
+  "seed_manifest": {
+    "master_seed": 20260919,
+    "path": "/content/isic_final_project/step1P_seed_manifest/seed_manifest.json",
+    "sha256": "408cfc6c7499ec5df75ddb67051e1264a9f73d609061d75b65fe298363057dc1"
+  },
+  "training_started": false
+}

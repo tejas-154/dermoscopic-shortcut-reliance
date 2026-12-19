@@ -1,0 +1,10 @@
+{
+  "protocol_status": "LOCKED_BEFORE_MODEL_TRAINING",
+  "protocol_sha256": "b63d371be37db7369f0a454dfbfc229b507d793a8cebb106d9003dbab0cf8155",
+  "parent_step1I_sha256": "0da697dffe79c3e360c52064e13ac47349adbca9cd8c68b690c162bdee87c515",
+  "amendment_sha256": "567cd7d7b3676240ae2e30ad56dfa6ad3c5a489ff2437b075acdfe2beda03dd8",
+  "seed_manifest_sha256": "408cfc6c7499ec5df75ddb67051e1264a9f73d609061d75b65fe298363057dc1",
+  "environment_sha256": "f18110b4a30ecc98abfe455a8d9cf36b4d6389ea807a9bf7864c6475bad17b07",
+  "prelock_audit": "64/64 PASS",
+  "training_started": false
+}

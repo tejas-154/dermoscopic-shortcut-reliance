@@ -1,0 +1,208 @@
+{
+  "analysis_policy": {
+    "accept_positive_null_nonlinear_or_inconclusive": true,
+    "no_cherry_picking": true,
+    "no_model_exclusion_for_endpoint_result": true,
+    "no_p_hacking": true,
+    "no_posthoc_method_changes": true,
+    "technical_rerun_only_for": [
+      "crash",
+      "nonfinite_loss"
+    ],
+    "technical_rerun_same_seed": true
+  },
+  "artifact": {
+    "appearance_seed": "SHA256(global_seed|image_id|severity|appearance)",
+    "generation": "deterministic_OTF",
+    "generator_version": "step1A_v1",
+    "geometry_seed": "SHA256(global_seed|image_id|severity)",
+    "outside_mask_change_allowed": false,
+    "resolution": [
+      224,
+      224
+    ],
+    "severity": "medium",
+    "type": "synthetic_hair"
+  },
+  "assignment_seed": "SHA256(rho-assignment-v1|master_seed|rho|replicate)",
+  "assignment_unit": "lesion",
+  "augmentation": {
+    "other_augmentation": null,
+    "random_horizontal_flip": true,
+    "random_rotation_degrees": 15
+  },
+  "completed_audits": {
+    "step0_lesion_disjoint_split": true,
+    "step0_near_duplicate": true,
+    "step0_population_integrity": true,
+    "step0_source_balance": true,
+    "step1A_artifact_generator": true,
+    "step1B_visual_audit": true,
+    "step1C_geometry_audit": true,
+    "step1D_rho_feasibility": true,
+    "step1E_lesion_assignment_feasibility": true,
+    "step1F_assignment_generation": true,
+    "step1G_cross_environment_assignment_audit": true,
+    "step1H_artifact_pilot": true
+  },
+  "computation": {
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "mixed_precision": "float16_autocast_with_grad_scaler",
+    "num_workers": 2,
+    "persistent_workers": true,
+    "pin_memory": true,
+    "random_seed_sources": [
+      "python",
+      "numpy",
+      "torch",
+      "cuda"
+    ]
+  },
+  "control": {
+    "attempts": 3,
+    "bisection_steps": 30,
+    "changed_pixel_tolerance": 0.02,
+    "gain_range": [
+      0.5,
+      2.0
+    ],
+    "l1_tolerance": 0.05,
+    "l2_tolerance": 0.02,
+    "minimum_pass_rate": 0.99,
+    "operation": "model_free_pixel_delta_relocation",
+    "seed": "SHA256(ctrl-v1|master_seed|image_id|severity|attempt)",
+    "signed_mean_luminance_tolerance": 0.1,
+    "version": "ctrl-v1",
+    "working_space": "224x224_uint8_RGB"
+  },
+  "effect_reference": {
+    "BA_reference": "between_replicate_SD_of_clean_BA_at_rho0",
+    "approach": "estimation_first",
+    "interpretation": "effect_relative_to_seed_instability",
+    "logit_SESOI": null,
+    "prediction_instability_reference": "median_clean_prediction_disagreement_across_10_rho0_model_pairs"
+  },
+  "hair_prevalence": 0.5,
+  "master_seed": 20260919,
+  "model": {
+    "architecture": "ResNet18",
+    "initialization": "ImageNet_pretrained",
+    "input_size": [
+      224,
+      224
+    ],
+    "logit_definition": "z_M_minus_z_B",
+    "num_classes": 2
+  },
+  "optimization": {
+    "batch_size": 64,
+    "checkpoint_policy": "save_all_epochs_and_final",
+    "early_stopping": false,
+    "epochs": 15,
+    "learning_rate": 0.0001,
+    "loss": "CrossEntropyLoss",
+    "optimizer": "AdamW",
+    "scheduler": "CosineAnnealingLR",
+    "selection_metric": "validation_balanced_accuracy",
+    "weight_decay": 0.0001
+  },
+  "population": {
+    "lesion_disjoint": true,
+    "manifest": "/content/isic_final_project/step0I_locked_clean_population/LOCKED_CLEAN_development_population.csv",
+    "population_sha256": "cc73e7619cc96b70902006b2e9034c7315187da2cf0d7f2a69d74dbe142bbbb7",
+    "train_images": 18514,
+    "train_lesions": 9478,
+    "train_malignant_prevalence": 0.385978179,
+    "validation_images": 4713,
+    "validation_lesions": 2366,
+    "validation_malignant_prevalence": 0.3929565
+  },
+  "preprocessing": {
+    "input_dtype": "uint8_before_tensor_conversion",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "resize": [
+      224,
+      224
+    ],
+    "resize_interpolation": "LANCZOS"
+  },
+  "primary_endpoint": {
+    "control_subtracted": true,
+    "counterfactual": "hair_minus_clean",
+    "delta_logit": "z(hair)-z(clean)",
+    "primary_measure": "mean_validation_delta_z_control_subtracted"
+  },
+  "protocol_name": "synthetic_hair_association_dose_response_v1",
+  "protocol_status": "LOCKED_BEFORE_MODEL_TRAINING",
+  "replicates_per_rho": 5,
+  "reversed_evaluation": {
+    "assignment_fixed_across_models": true,
+    "assignment_unit": "lesion",
+    "conditions": [
+      "neutral",
+      "matched",
+      "reversed"
+    ],
+    "primary_metric": "BA_clean_minus_BA_reversed",
+    "secondary_metrics": [
+      "AUROC",
+      "sensitivity",
+      "specificity",
+      "prediction_change_rate"
+    ],
+    "threshold": 0.5,
+    "tta": false
+  },
+  "rho": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "statistics": {
+    "bootstrap": "model_level_within_rho",
+    "complementary_tests": [
+      "Jonckheere_Terpstra",
+      "nonlinear_spline",
+      "piecewise_fit",
+      "isotonic_regression"
+    ],
+    "confirmatory_alpha": 0.05,
+    "image_level_model": "secondary_only",
+    "multiple_testing": "Holm",
+    "primary_n": 30,
+    "primary_test": "two_sided_permutation_Spearman",
+    "unit_of_inference": "model_replicate"
+  },
+  "total_models": 30,
+  "xai": {
+    "baseline": "Gaussian_blurred_image",
+    "black_baseline_sensitivity": true,
+    "blur_sigma": 10,
+    "gradcam": "qualitative_layer4_only",
+    "null_draws_per_image": 10,
+    "parameter_randomization": "rho0_and_rho1_replicate1",
+    "primary_method": "IntegratedGradients",
+    "primary_metric": "hair_mask_attribution_share_divided_by_mask_area_fraction",
+    "secondary_null": "shape_matched_translated_rotated_reflected_masks",
+    "steps": 50,
+    "subset_sampling": "fixed_class_stratified_lesion_unique",
+    "subset_size": 500,
+    "target": "z_M_minus_z_B"
+  }
+}
